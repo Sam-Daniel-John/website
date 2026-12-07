@@ -1,1 +1,390 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080f1d">
+  <title>Sam Daniel John | Cybersecurity Portfolio</title>
+
+  <style>
+    :root {
+      --bg: #080f1d;
+      --panel: #101b2d;
+      --panel-light: #17243a;
+      --blue: #4c8dff;
+      --purple: #a16af5;
+      --cyan: #55c8ff;
+      --white: #edf3ff;
+      --muted: #9aaac2;
+      --border: #293d5c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1050px;
+      width: 90%;
+      margin: auto;
+      padding: 65px 0;
+    }
+
+    .hero {
+      margin-bottom: 35px;
+    }
+
+    .eyebrow {
+      color: var(--cyan);
+      font-family: monospace;
+      font-size: 13px;
+      letter-spacing: 2px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 55px);
+      line-height: 1.2;
+      letter-spacing: -1.5px;
+      max-width: 850px;
+      margin-bottom: 20px;
+    }
+
+    .gradient {
+      background: linear-gradient(90deg, #55c8ff, #8b75ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+
+    .terminal {
+      background: #0c1525;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+    }
+
+    .terminal-header {
+      background: var(--panel-light);
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .red { background: #ff5f57; }
+    .yellow { background: #febc2e; }
+    .green { background: #28c840; }
+
+    .terminal-title {
+      color: var(--muted);
+      font-family: monospace;
+      font-size: 12px;
+      margin-left: 10px;
+    }
+
+    .terminal-body {
+      padding: 25px;
+      min-height: 285px;
+      font-family: "Courier New", monospace;
+      font-size: 14px;
+    }
+
+    .output {
+      min-height: 185px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      color: #d3def0;
+    }
+
+    .prompt {
+      color: #55c8ff;
+    }
+
+    .command {
+      color: #a78bfa;
+    }
+
+    .success {
+      color: #67d9a0;
+    }
+
+    .terminal-input-line {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 15px;
+    }
+
+    .terminal-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: white;
+      font-family: inherit;
+      font-size: 14px;
+      caret-color: var(--cyan);
+    }
+
+    .terminal-input::placeholder {
+      color: #64748b;
+    }
+
+    .hint {
+      color: #71839d;
+      font-family: monospace;
+      font-size: 11px;
+      margin-top: 17px;
+    }
+
+    .quick-commands {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 17px;
+    }
+
+    .quick-commands button {
+      background: #14233a;
+      color: var(--cyan);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: monospace;
+      transition: 0.2s;
+    }
+
+    .quick-commands button:hover {
+      background: #213958;
+      border-color: var(--blue);
+    }
+
+    .footer {
+      margin-top: 35px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: #8293ac;
+      font-size: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 40px 0;
+      }
+
+      .terminal-body {
+        padding: 17px;
+      }
+
+      .footer {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <section class="hero">
+      <div class="eyebrow">WELCOME TO MY DIGITAL SPACE</div>
+
+      <h1>
+        Cybersecurity, Linux, and
+        <span class="gradient">whatever I'm building next.</span>
+      </h1>
+
+      <p class="subtitle">
+        M.Sc. Cybersecurity Student at Saarland University, Germany.
+      </p>
+    </section>
+
+    <section class="terminal">
+
+      <div class="terminal-header">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+        <span class="terminal-title">sam@cyberlab: ~</span>
+      </div>
+
+      <div class="terminal-body">
+
+        <div class="output" id="output"><span class="success">Welcome to Sam's Cybersecurity Portfolio.</span>
+
+Type <span class="command">help</span> to explore.
+
+<span class="prompt">sam@cyberlab:~$</span> <span class="command">whoami</span>
+Sam Daniel John
+M.Sc. Cybersecurity Student | Saarland University
+
+Cybersecurity enthusiast exploring detection engineering,
+network security, digital forensics and usable security.</div>
+
+        <form class="terminal-input-line" id="terminal-form">
+          <span class="prompt">sam@cyberlab:~$</span>
+          <input
+            class="terminal-input"
+            id="terminal-input"
+            type="text"
+            placeholder="Type a command..."
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Terminal command"
+          >
+        </form>
+
+        <div class="hint">
+          TRY: whoami · about · skills · focus · help · clear
+        </div>
+
+      </div>
+    </section>
+
+    <div class="quick-commands">
+      <button onclick="runCommand('whoami')">whoami</button>
+      <button onclick="runCommand('about')">about</button>
+      <button onclick="runCommand('skills')">skills</button>
+      <button onclick="runCommand('help')">help</button>
+    </div>
+
+    <footer class="footer">
+      <span>© 2026 Sam Daniel John</span>
+      <span>Built with curiosity &amp; a terminal.</span>
+    </footer>
+
+  </main>
+
+  <script>
+    const output = document.getElementById("output");
+    const input = document.getElementById("terminal-input");
+    const form = document.getElementById("terminal-form");
+
+    const commands = {
+      whoami: `Sam Daniel John
+M.Sc. Cybersecurity Student
+Saarland University, Germany
+
+Cybersecurity enthusiast exploring practical security,
+technical investigations and research.`,
+
+      about: `I'm a Master's student in Cybersecurity at Saarland University.
+
+I enjoy learning by building, experimenting and investigating.
+This portfolio documents my projects, security labs,
+technical writeups and research work.`,
+
+      skills: `SOC Operations
+Detection Engineering
+Network Security
+Web Security
+Digital Forensics
+Usable Security & HCI
+
+Tools: Wazuh, Burp Suite, Wireshark, Linux, Python,
+Docker, Autopsy and more.`,
+
+      focus: `Current areas of interest:
+
+[01] SOC & Detection Engineering
+[02] Network Security
+[03] Digital Forensics
+[04] Usable Security & HCI`,
+
+      help: `Available commands:
+
+whoami   - Introduce myself
+about    - Learn about my background
+skills   - Explore my technical skills
+focus    - View my areas of interest
+help     - Show available commands
+clear    - Clear the terminal`,
+
+    };
+
+    function runCommand(command) {
+      const cmd = command.trim().toLowerCase();
+
+      if (!cmd) return;
+
+      if (cmd === "clear") {
+        output.innerHTML = "";
+        input.focus();
+        return;
+      }
+
+      const result = commands[cmd] || "Command not found. Type 'help' to see available commands.";
+
+      const line = document.createElement("div");
+      line.style.marginTop = "14px";
+
+      const prompt = document.createElement("span");
+      prompt.className = "prompt";
+      prompt.textContent = "sam@cyberlab:~$ ";
+
+      const typed = document.createElement("span");
+      typed.className = "command";
+      typed.textContent = cmd;
+
+      const response = document.createElement("div");
+      response.style.color = "#d3def0";
+      response.style.whiteSpace = "pre-wrap";
+      response.style.marginTop = "7px";
+      response.textContent = result;
+
+      line.append(prompt, typed, response);
+      output.appendChild(line);
+
+      input.value = "";
+      input.focus();
+
+      output.scrollTop = output.scrollHeight;
+    }
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+      runCommand(input.value);
+    });
+
+    input.addEventListener("keydown", function(event) {
+      if (event.key === "Escape") {
+        input.value = "";
+      }
+    });
+  </script>
+
+</body>
+</html>
+
