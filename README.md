@@ -1,7 +1,7 @@
 
 <div align="center">
 
-# Cybersecurity, Linux, and whatever I'm building next.
+# Cybersecurity and whatever I'm building next.
 
 ### M.Sc. Cybersecurity Student · Saarland University
 
