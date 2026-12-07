@@ -18,7 +18,7 @@ I'm a cybersecurity student, blue team enthusiast, and hands-on security builder
 
 ## Connect
 
-- [LinkedIn](YOUR_LINKEDIN_URL)
+- [LinkedIn](https://www.linkedin.com/in/sam-daniel-john/)
 - [Email](mailto:sam.daniel.john@outlook.com)
 
 
