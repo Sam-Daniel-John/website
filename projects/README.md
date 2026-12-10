@@ -46,6 +46,6 @@ Built a local LLM-powered IT support agent, tested prompt injection and unauthor
 
 `Python` `Ollama` `Qwen3` `MCP` `Splunk` `LLM Security`
 
-[Read More →](04-ai-agent-security-lab.md)
+[Read More →](AI-agent-security-lab.md)
 
 [← Back to profile](../README.md)
