@@ -22,31 +22,11 @@ We documented participant profiles and responses to understand:
 - Frustrations and difficulties.
 - Everyday constraints affecting consistency.
 
-This helped ground the project in real experiences instead of assumptions.
+![User research](../assets/research/german-learning/user-research.png)
 
-## What We Heard
-
-A few recurring themes emerged from the interviews:
-
-**Academic workload**
-
-Busy university routines made it difficult to maintain a regular learning habit.
-
-**Confidence**
-
-Some participants lacked confidence when speaking German or forming sentences.
-
-**Learning methods**
-
-Learners often relied on passive methods such as apps, videos and translation tools, while opportunities for active practice were limited.
-
-**Motivation**
-
-Motivation was linked to goals such as career opportunities, cultural integration, travel and feeling more confident in daily life.
+*Research material from the German learning barriers project.*
 
 ## Empathy Mapping
-
-![Empathy map](../assets/research/german-learning/empathy-map.png)
 
 We used an empathy map to organise what the learner says, thinks, feels and does.
 
@@ -54,9 +34,9 @@ This helped distinguish visible behaviours from possible underlying emotions and
 
 The map highlighted pain points such as time-management difficulties, limited practice and low confidence, alongside gains such as making German-speaking friends, improving job opportunities and becoming more independent.
 
-## Affinity Diagramming
+![Empathy map](../assets/research/german-learning/empathy-map.png)
 
-![Affinity diagram](../assets/research/german-learning/affinity-diagram.png)
+## Affinity Diagramming
 
 We grouped interview observations into related themes instead of treating each comment as an isolated issue.
 
@@ -69,6 +49,8 @@ The resulting clusters included:
 - Other contextual factors.
 
 This synthesis made recurring patterns easier to compare and discuss.
+
+![Affinity diagram](../assets/research/german-learning/affinity-diagram.png)
 
 ## Key Insight
 
@@ -113,4 +95,3 @@ It strengthened my ability to interpret qualitative evidence, identify patterns 
 ---
 
 [← Back to Research Projects](README.md)
-
