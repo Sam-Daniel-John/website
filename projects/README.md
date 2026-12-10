@@ -36,4 +36,16 @@ Built a Wazuh dashboard to explore Windows security events, suspicious PowerShel
 
 ---
 
+---
+
+### AI Agent Security & SOC Monitoring Lab
+
+**Testing an AI support agent and monitoring its security**
+
+Built a local LLM-powered IT support agent, tested prompt injection and unauthorized tool requests, implemented server-side access controls, and integrated Splunk for security monitoring and detection.
+
+`Python` `Ollama` `Qwen3` `MCP` `Splunk` `LLM Security`
+
+[Read More →](04-ai-agent-security-lab.md)
+
 [← Back to profile](../README.md)
