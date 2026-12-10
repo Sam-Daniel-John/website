@@ -1,10 +1,5 @@
 
 # Projects
-
-A few things I've been building and experimenting with in cybersecurity.
-
----
-
 ### Wazuh Detection Engineering
 
 **Custom detection for encoded PowerShell activity**
