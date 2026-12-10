@@ -1,5 +1,5 @@
 
-# 04. AI Agent Security & SOC Monitoring Lab
+# AI Agent Security & SOC Monitoring Lab
 
 **Building an AI support agent, testing its security, and monitoring suspicious activity with Splunk**
 
