@@ -1,55 +1,31 @@
 
 # Cybersecurity Projects
 
-Hands-on security labs, experiments and practical work focused on detection engineering, network security monitoring and security analytics.
-
-I enjoy understanding how attacks appear in logs and network traffic, building detections around that activity, and figuring out how to make security events easier to investigate.
+A few things I've been building and breaking in my security labs.
 
 ---
 
-<table>
-<tr>
-<td width="33%" valign="top">
+### 🛡️ [Wazuh Detection Engineering](01-wazuh-detection-engineering.md)
 
-### 01. Wazuh Detection Engineering
+Custom Wazuh rules to detect encoded PowerShell activity. Debugged a failed rule and got it firing.
 
-**Custom detection for suspicious encoded PowerShell activity**
+`Wazuh` `Sysmon` `PowerShell` `MITRE ATT&CK`
 
-Built a custom Wazuh rule to detect encoded PowerShell execution. Investigated why the first version failed, refined the rule using Sysmon event data and successfully generated a Level 12 alert.
+---
 
-**Focus:** Detection Engineering · Windows Telemetry · MITRE ATT&CK
+### 🌐 [Network Security Monitoring](02-network-security-monitoring.md)
 
-[Explore project →](01-wazuh-detection-engineering.md)
+Scanning, packet analysis and custom Suricata rules using my own lab network.
 
-</td>
-<td width="33%" valign="top">
+`Nmap` `Wireshark` `Suricata` `Python`
 
-### 02. Network Security Monitoring
+---
 
-**From packets to alerts**
+### 📊 [Malware Detection Dashboard](03-malware-detection-dashboard.md)
 
-Used Nmap, Wireshark, tcpdump and Suricata to generate, capture and investigate network traffic. Created custom detection rules for ICMP activity and TCP SYN scans.
+A Wazuh dashboard for exploring Windows alerts, suspicious processes and MITRE ATT&CK activity.
 
-**Focus:** Network Monitoring · Packet Analysis · IDS
-
-[Explore project →](02-network-security-monitoring.md)
-
-</td>
-<td width="33%" valign="top">
-
-### 03. Malware Detection Dashboard
-
-**A Wazuh dashboard for reviewing Windows security alerts**
-
-Built dashboard visualisations to review Windows security events, suspicious PowerShell activity, alert trends and MITRE ATT&CK-related events.
-
-**Focus:** Security Monitoring · Log Analysis · Dashboard Development
-
-[Explore project →](03-malware-detection-dashboard.md)
-
-</td>
-</tr>
-</table>
+`Wazuh` `Sysmon` `Windows` `Security Monitoring`
 
 ---
 
