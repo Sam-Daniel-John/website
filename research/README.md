@@ -1,6 +1,6 @@
 
 
-# Research & UX Projects
+# Usable Security and UI/UX Research Projects
 
 Exploring the human side of technology — how people understand systems, make decisions, and interact with security and digital products.
 
