@@ -8,7 +8,7 @@ Built a custom Wazuh rule to detect encoded PowerShell execution. My first rule 
 
 `Wazuh` `Sysmon` `PowerShell` `MITRE ATT&CK`
 
-[Read More →](01-wazuh-detection-engineering.md)
+[Read More →](wazuh-detection-engineering.md)
 
 ---
 
@@ -20,7 +20,7 @@ Used Nmap, Wireshark and tcpdump to investigate network traffic, then built Suri
 
 `Nmap` `Wireshark` `Suricata` `Python`
 
-[Read More →](02-network-security-monitoring.md)
+[Read More →](network-security-monitoring.md)
 
 ---
 
@@ -32,7 +32,7 @@ Built a Wazuh dashboard to explore Windows security events, suspicious PowerShel
 
 `Wazuh` `Sysmon` `Windows` `Security Monitoring`
 
-[Read More →](03-malware-detection-dashboard.md)
+[Read More →](malware-detection-dashboard.md)
 
 ---
 
