@@ -1,44 +1,56 @@
 
 # Cybersecurity Projects
 
-Hands-on labs and experiments where I explore security monitoring, detection engineering and network analysis.
+Hands-on security labs, experiments and practical work focused on detection engineering, network security monitoring and security analytics.
+
+I enjoy understanding how attacks appear in logs and network traffic, building detections around that activity, and figuring out how to make security events easier to investigate.
+
+---
 
 <table>
 <tr>
 <td width="33%" valign="top">
 
-### 🛡️ Wazuh Detection Engineering
+### 01. Wazuh Detection Engineering
 
 **Custom detection for suspicious encoded PowerShell activity**
 
-Built and tested a custom Wazuh rule to identify suspicious PowerShell execution. Debugged the initial rule when it failed to trigger and refined it using Sysmon event data.
+Built a custom Wazuh rule to detect encoded PowerShell execution. Investigated why the first version failed, refined the rule using Sysmon event data and successfully generated a Level 12 alert.
 
-[View project →](wazuh-detection-engineering.md)
+**Focus:** Detection Engineering · Windows Telemetry · MITRE ATT&CK
+
+[Explore project →](01-wazuh-detection-engineering.md)
 
 </td>
 <td width="33%" valign="top">
 
-### 🌐 Network Security Monitoring
+### 02. Network Security Monitoring
 
 **From packets to alerts**
 
-Used Nmap, Wireshark and Suricata to generate, capture and investigate network traffic, then created detection rules for suspicious activity.
+Used Nmap, Wireshark, tcpdump and Suricata to generate, capture and investigate network traffic. Created custom detection rules for ICMP activity and TCP SYN scans.
 
-[View project →](network-security-monitoring.md)
+**Focus:** Network Monitoring · Packet Analysis · IDS
+
+[Explore project →](02-network-security-monitoring.md)
 
 </td>
 <td width="33%" valign="top">
 
-### 📊 Malware Detection Dashboard
+### 03. Malware Detection Dashboard
 
-**A Wazuh dashboard for Windows security alerts**
+**A Wazuh dashboard for reviewing Windows security alerts**
 
-Created dashboard panels to review Windows security events, suspicious process activity and MITRE ATT&CK-related alerts.
+Built dashboard visualisations to review Windows security events, suspicious PowerShell activity, alert trends and MITRE ATT&CK-related events.
 
-[View project →](malware-detection-dashboard.md)
+**Focus:** Security Monitoring · Log Analysis · Dashboard Development
+
+[Explore project →](03-malware-detection-dashboard.md)
 
 </td>
 </tr>
 </table>
+
+---
 
 [← Back to profile](../README.md)
