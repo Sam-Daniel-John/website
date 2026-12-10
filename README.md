@@ -58,24 +58,35 @@ I'm a cybersecurity student, blue team enthusiast, and hands-on security builder
 
 ---
 
-## Selected Work
 
-### 01 / Cybersecurity
+## What I'm Working On
 
-Hands-on labs and projects in detection engineering, security monitoring, network security and threat investigation.
+<table>
+<tr>
+<td width="50%" valign="top">
 
-[**Explore Cybersecurity Projects →**](projects/README.md)
+<h3>🔐 Cybersecurity</h3>
 
-### 02 / Research & UX
+Hands-on projects in detection engineering, security monitoring, network security and threat investigation.
+
+<br/>
+
+<a href="projects/README.md"><strong>Explore Projects →</strong></a>
+
+</td>
+<td width="50%" valign="top">
+
+<h3>🔬 Research & UX</h3>
 
 Exploring usable security, user behaviour, human-computer interaction and human-centred design.
 
-[**Explore Research Projects →**](research/README.md)
+<br/>
 
----
+<a href="research/README.md"><strong>Explore Research →</strong></a>
 
-<div align="center">
+</td>
+</tr>
+</table>
 
-*Building, breaking and learning along the way.*
 
 </div>
