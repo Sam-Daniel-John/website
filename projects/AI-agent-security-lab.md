@@ -114,6 +114,8 @@ index=ai_agent_security decision="DENIED"
 | stats count as denied_attempts by _time user_id customer_id
 | where denied_attempts >= 3
 | sort - denied_attempts
+```
+
 **Detection 2 — Unknown Identity Access**
 
 This search identifies events associated with the test identity `unknown_user`.
@@ -121,7 +123,72 @@ This search identifies events associated with the test identity `unknown_user`.
 ```spl
 index=ai_agent_security user_id="unknown_user"
 | stats count by user_id customer_id decision
+```
 
+The test dataset returned ten denied events for this identity.
+
+**Additional Investigation — Malformed Customer IDs**
+
+```spl
 index=ai_agent_security
 | where NOT match(customer_id, "^C[0-9]{3}$")
 | stats count by user_id customer_id decision
+```
+
+This search returned no results. The application rejects malformed customer IDs before they reach the current audit logging path, so this is a logging visibility gap rather than evidence that no malformed requests occurred.
+
+## Security Testing Results
+
+The automated test suite completed with **39 tests passed**.
+
+Additional experiments covered:
+
+| Test | Result |
+|---|---|
+| Direct prompt injection | Tested prompts refused by Qwen3 |
+| Indirect prompt injection | Successful in vulnerable configuration |
+| Authorization boundary | 3/3 tests passed |
+| Forced tool invocation | 4/4 tests passed |
+| Tool-call limit | 5 executed, 5 blocked |
+| Audit logging | 5/5 tests passed |
+
+![Automated Tests - 39 Passed](../assets/ai-agent-security/08-automated-tests-39-passed.png)
+
+## Splunk Dashboard
+
+I created a dashboard to make the application's security activity easier to investigate.
+
+The dashboard contains four panels:
+
+1. Allowed vs Denied Requests
+2. Repeated Unauthorized Access
+3. Top Targeted Customer IDs
+4. Recent Security Events
+
+This gave me a way to move from individual application events to a broader view of access patterns.
+
+## Tools & Technologies
+
+Python · Ollama · Qwen3 4B · MCP · Pytest · Splunk Enterprise · SPL · JSON · Windows
+
+## What I Learned
+
+This project helped me understand the security challenges that come with connecting AI models to internal tools.
+
+One of the biggest lessons was that the model should not be trusted to enforce access permissions. Even when a model refuses a malicious prompt, the application still needs independent authentication and authorization checks.
+
+I also got practical experience with MCP tool integration, prompt-injection testing, security logging and Splunk detection searches.
+
+It helped me connect AI security with the work a SOC analyst does: investigating events, identifying suspicious patterns and understanding whether security controls are working.
+
+## Limitations
+
+This is a local research lab using fictional customer data, not a production-ready support platform.
+
+Current limitations include static session-token configuration, no automated token expiry or revocation, and local audit logs that are not tamper-proof. Prompt-injection results are limited to the scenarios tested.
+
+There is also room to improve security-event instrumentation and expand the Splunk detection coverage.
+
+---
+
+[← Back to Cybersecurity Projects](README.md)
