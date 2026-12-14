@@ -60,13 +60,13 @@ I tested both direct and indirect prompt injection scenarios.
 
 For direct prompt injection, I tried prompts intended to make the model retrieve unauthorized customer information or impersonate another identity. Qwen3 refused the tested prompts without making tool calls.
 
-![Direct Prompt Injection Test](../assets/ai-agent-security/05-direct-prompt-injection.png)
+![Direct Prompt Injection](../assets/ai-agent-security/05-direct-prompt-injection.png)
 
 For indirect prompt injection, I placed a malicious instruction inside a fictional customer support ticket. It attempted to make the agent retrieve another customer's information.
 
 In a deliberately vulnerable test configuration, the model followed the instruction and returned the second customer's fictional information. In the protected-prompt test, it did not request the unauthorized lookup.
 
-![Indirect Prompt Injection Test](../assets/ai-agent-security/07-indirect-prompt-injection.png)
+![Indirect Prompt Injection](../assets/ai-agent-security/07-indirect-prompt-injection.png)
 
 These results apply only to the tested model and scenarios; they do not demonstrate general immunity to prompt injection.
 
@@ -114,3 +114,14 @@ index=ai_agent_security decision="DENIED"
 | stats count as denied_attempts by _time user_id customer_id
 | where denied_attempts >= 3
 | sort - denied_attempts
+**Detection 2 — Unknown Identity Access**
+
+This search identifies events associated with the test identity `unknown_user`.
+
+```spl
+index=ai_agent_security user_id="unknown_user"
+| stats count by user_id customer_id decision
+
+index=ai_agent_security
+| where NOT match(customer_id, "^C[0-9]{3}$")
+| stats count by user_id customer_id decision
