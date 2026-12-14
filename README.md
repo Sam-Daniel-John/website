@@ -76,7 +76,7 @@ Hands-on projects in detection engineering, security monitoring, network securit
 </td>
 <td width="50%" valign="top">
 
-<h3>🔬 Research & UX</h3>
+<h3>🔬 Usable Security Research Projects</h3>
 
 Exploring usable security, user behaviour, human-computer interaction and human-centred design.
 
