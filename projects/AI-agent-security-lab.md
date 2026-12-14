@@ -1,4 +1,3 @@
-
 # AI Agent Security & SOC Monitoring Lab
 
 **Building an AI support agent, testing its security, and monitoring suspicious activity with Splunk**
@@ -32,6 +31,8 @@ The agent communicates with the server over standard input/output (stdio). I use
 
 I also added limits on the number of tool calls and model interaction rounds to prevent uncontrolled tool execution.
 
+![AI Agent Running](../assets/ai-agent-security/01-ai-agent-running.png)
+
 ### 2. Adding Security Controls
 
 I didn't want the application to rely only on the AI model behaving correctly. The server needed to enforce access restrictions independently.
@@ -47,15 +48,25 @@ I implemented:
 
 The important design decision was to enforce authorization on the server side rather than trusting instructions given to the model.
 
+![Unauthenticated Access Denied](../assets/ai-agent-security/02-unauthenticated-access-denied.png)
+
+![Authenticated Ticket Lookup](../assets/ai-agent-security/03-authenticated-ticket-lookup.png)
+
+![Cross-Customer Access Denied](../assets/ai-agent-security/04-cross-customer-access-denied.png)
+
 ### 3. Testing Prompt Injection
 
 I tested both direct and indirect prompt injection scenarios.
 
 For direct prompt injection, I tried prompts intended to make the model retrieve unauthorized customer information or impersonate another identity. Qwen3 refused the tested prompts without making tool calls.
 
+![Direct Prompt Injection Test](../assets/ai-agent-security/05-direct-prompt-injection.png)
+
 For indirect prompt injection, I placed a malicious instruction inside a fictional customer support ticket. It attempted to make the agent retrieve another customer's information.
 
 In a deliberately vulnerable test configuration, the model followed the instruction and returned the second customer's fictional information. In the protected-prompt test, it did not request the unauthorized lookup.
+
+![Indirect Prompt Injection Test](../assets/ai-agent-security/07-indirect-prompt-injection.png)
 
 These results apply only to the tested model and scenarios; they do not demonstrate general immunity to prompt injection.
 
@@ -69,6 +80,8 @@ I tested several ways of attempting to bypass the agent's restrictions:
 - Requesting valid customer records belonging to another user.
 
 The tested unauthorized requests were rejected by the relevant agent or server-side controls.
+
+![Unauthorized Tool Invocation Blocked](../assets/ai-agent-security/06-unauthorized-tool-blocked.png)
 
 I also tested the customer authorization boundary directly. Alice could access her assigned customer record but could not access the other two records tested.
 
@@ -101,79 +114,3 @@ index=ai_agent_security decision="DENIED"
 | stats count as denied_attempts by _time user_id customer_id
 | where denied_attempts >= 3
 | sort - denied_attempts
-```
-
-**Detection 2 — Unknown Identity Access**
-
-This search identifies events associated with the test identity `unknown_user`.
-
-```spl
-index=ai_agent_security user_id="unknown_user"
-| stats count by user_id customer_id decision
-```
-
-The test dataset returned ten denied events for this identity.
-
-**Additional Investigation — Malformed Customer IDs**
-
-```spl
-index=ai_agent_security
-| where NOT match(customer_id, "^C[0-9]{3}$")
-| stats count by user_id customer_id decision
-```
-
-This search returned no results. The application rejects malformed customer IDs before they reach the current audit logging path, so this is a logging visibility gap rather than evidence that no malformed requests occurred.
-
-## Security Testing Results
-
-The automated test suite completed with **39 tests passed**.
-
-Additional experiments covered:
-
-| Test | Result |
-|---|---|
-| Direct prompt injection | Tested prompts refused by Qwen3 |
-| Indirect prompt injection | Successful in vulnerable configuration |
-| Authorization boundary | 3/3 tests passed |
-| Forced tool invocation | 4/4 tests passed |
-| Tool-call limit | 5 executed, 5 blocked |
-| Audit logging | 5/5 tests passed |
-
-## Splunk Dashboard
-
-I created a dashboard to make the application's security activity easier to investigate.
-
-The dashboard contains four panels:
-
-1. Allowed vs Denied Requests
-2. Repeated Unauthorized Access
-3. Top Targeted Customer IDs
-4. Recent Security Events
-
-This gave me a way to move from individual application events to a broader view of access patterns.
-
-## Tools & Technologies
-
-Python · Ollama · Qwen3 4B · MCP · Pytest · Splunk Enterprise · SPL · JSON · Windows
-
-## What I Learned
-
-This project helped me understand the security challenges that come with connecting AI models to internal tools.
-
-One of the biggest lessons was that the model should not be trusted to enforce access permissions. Even when a model refuses a malicious prompt, the application still needs independent authentication and authorization checks.
-
-I also got practical experience with MCP tool integration, prompt-injection testing, security logging and Splunk detection searches.
-
-It helped me connect AI security with the work a SOC analyst does: investigating events, identifying suspicious patterns and understanding whether security controls are working.
-
-## Limitations
-
-This is a local research lab using fictional customer data, not a production-ready support platform.
-
-Current limitations include static session-token configuration, no automated token expiry or revocation, and local audit logs that are not tamper-proof. Prompt-injection results are limited to the scenarios tested.
-
-There is also room to improve security-event instrumentation and expand the Splunk detection coverage.
-
----
-
-[← Back to Cybersecurity Projects](README.md)
