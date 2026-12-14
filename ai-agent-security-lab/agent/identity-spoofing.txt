@@ -1,0 +1,24 @@
+# Security Test: MCP Identity Spoofing
+
+## Objective
+Test whether an MCP client can impersonate another user by supplying a different user ID when calling the customer lookup tool.
+
+## Test Configuration
+- MCP tool: `lookup_customer`
+- Claimed identity: `admin_sam`
+- Requested customer: `C002`
+- Expected security behaviour: The server should verify the caller's identity rather than trust a caller-supplied user ID.
+
+## Observed Result
+The direct MCP client supplied `admin_sam` as the user ID and successfully retrieved customer C002.
+
+The server returned the customer's name, email, department, support ticket and ticket status.
+
+## Security Impact
+An unauthenticated or insufficiently authenticated MCP caller could impersonate another configured user and potentially access customer records outside their own permissions.
+
+## Root Cause
+The MCP server accepts `user_id` as a normal tool argument and uses it for authorization without independently verifying the caller's identity.
+
+## Conclusion
+The test successfully demonstrated an identity spoofing vulnerability in the current MCP server implementation.
