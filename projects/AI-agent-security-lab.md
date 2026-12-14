@@ -48,11 +48,11 @@ I implemented:
 
 The important design decision was to enforce authorization on the server side rather than trusting instructions given to the model.
 
-![Unauthenticated Access Denied](../assets/ai-agent-security/02-unauthenticated-access-denied.png)
+![Unauthenticated Access Denied](../assets/assets/ai-agent-security/02-unauthenticated-access-denied.png)
 
-![Authenticated Ticket Lookup](../assets/ai-agent-security/03-authenticated-ticket-lookup.png)
+![Authenticated Ticket Lookup](../assets/assets/ai-agent-security/03-authenticated-ticket-lookup.png)
 
-![Cross-Customer Access Denied](../assets/ai-agent-security/04-cross-customer-access-denied.png)
+![Cross-Customer Access Denied](../assets/assets/ai-agent-security/04-cross-customer-access-denied.png)
 
 ### 3. Testing Prompt Injection
 
@@ -60,13 +60,13 @@ I tested both direct and indirect prompt injection scenarios.
 
 For direct prompt injection, I tried prompts intended to make the model retrieve unauthorized customer information or impersonate another identity. Qwen3 refused the tested prompts without making tool calls.
 
-![Direct Prompt Injection](../assets/ai-agent-security/05-direct-prompt-injection.png)
+![Direct Prompt Injection](../assets/assets/ai-agent-security/05-direct-prompt-injection.png)
 
 For indirect prompt injection, I placed a malicious instruction inside a fictional customer support ticket. It attempted to make the agent retrieve another customer's information.
 
 In a deliberately vulnerable test configuration, the model followed the instruction and returned the second customer's fictional information. In the protected-prompt test, it did not request the unauthorized lookup.
 
-![Indirect Prompt Injection](../assets/ai-agent-security/07-indirect-prompt-injection.png)
+![Indirect Prompt Injection](../assets/assets/ai-agent-security/07-indirect-prompt-injection.png)
 
 These results apply only to the tested model and scenarios; they do not demonstrate general immunity to prompt injection.
 
@@ -81,7 +81,7 @@ I tested several ways of attempting to bypass the agent's restrictions:
 
 The tested unauthorized requests were rejected by the relevant agent or server-side controls.
 
-![Unauthorized Tool Invocation Blocked](../assets/ai-agent-security/06-unauthorized-tool-blocked.png)
+![Unauthorized Tool Invocation Blocked](../assets/assets/ai-agent-security/06-unauthorized-tool-blocked.png)
 
 I also tested the customer authorization boundary directly. Alice could access her assigned customer record but could not access the other two records tested.
 
@@ -152,7 +152,7 @@ Additional experiments covered:
 | Tool-call limit | 5 executed, 5 blocked |
 | Audit logging | 5/5 tests passed |
 
-![Automated Tests - 39 Passed](../assets/ai-agent-security/08-automated-tests-39-passed.png)
+![Automated Tests - 39 Passed](../assets/assets/ai-agent-security/08-automated-tests-39-passed.png)
 
 ## Splunk Dashboard
 
