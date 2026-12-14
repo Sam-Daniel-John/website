@@ -1,0 +1,28 @@
+
+# Python virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Test cache
+.pytest_cache/
+
+# IDE settings
+.vscode/
+.idea/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Local authentication material
+config/session_tokens.json
+
+# Local audit logs
+logs/
