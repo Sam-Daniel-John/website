@@ -31,7 +31,7 @@ The agent communicates with the server over standard input/output (stdio). I use
 
 I also added limits on the number of tool calls and model interaction rounds to prevent uncontrolled tool execution.
 
-![AI Agent Running](../assets/ai-agent-security/01-ai-agent-running.png)
+![AI Agent Running](../assets/assets/ai-agent-security/01-ai-agent-running.png)
 
 ### 2. Adding Security Controls
 
