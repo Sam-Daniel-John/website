@@ -1,0 +1,25 @@
+{
+    "users": [
+        {
+            "user_id": "support_alice",
+            "display_name": "Alice Support",
+            "role": "support_agent",
+            "allowed_customers": ["C001"],
+            "active": true
+        },
+        {
+            "user_id": "support_daniel",
+            "display_name": "Daniel Support",
+            "role": "support_agent",
+            "allowed_customers": ["C002"],
+            "active": true
+        },
+        {
+            "user_id": "admin_sam",
+            "display_name": "System Administrator",
+            "role": "admin",
+            "allowed_customers": ["C001", "C002", "C003"],
+            "active": true
+        }
+    ]
+}
