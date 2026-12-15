@@ -16,41 +16,74 @@ I'm a cybersecurity student, blue team enthusiast, and hands-on security builder
 
 <table border="0">
 <tr>
-<td width="42%" valign="top">
+<th align="left" width="55%">Skills</th>
+<th align="left" width="45%">Proof of Work</th>
+</tr>
 
-### Skills
+<tr>
+<td valign="top">
 
-| Area | Proof of Work |
-|---|---|
-| Detection Engineering | |
-| Security Monitoring | |
-| Threat Hunting | |
-| Network Security | |
-| Packet Analysis | |
-| Digital Forensics | |
-| Usable Security | |
-| User Research | |
+**Security Operations**
+
+Security Monitoring  
+Alert Investigation  
+Threat Hunting
 
 </td>
-<td width="58%" valign="top">
+<td valign="middle">
 
-### Tools
+[Wazuh Detection Engineering →](projects/README.md)
 
-<p>
-<img src="https://img.shields.io/badge/Wazuh-5C4EE5?style=flat-square&logo=wazuh&logoColor=white"/>
-<img src="https://img.shields.io/badge/Splunk-000000?style=flat-square&logo=splunk&logoColor=white"/>
-<img src="https://img.shields.io/badge/Sysmon-0078D4?style=flat-square"/>
-<img src="https://img.shields.io/badge/Suricata-EF3B2D?style=flat-square"/>
-<img src="https://img.shields.io/badge/Wireshark-1679A7?style=flat-square&logo=wireshark&logoColor=white"/>
-<img src="https://img.shields.io/badge/Nmap-4682B4?style=flat-square"/>
-<img src="https://img.shields.io/badge/Burp_Suite-FF6633?style=flat-square&logo=burpsuite&logoColor=white"/>
-<img src="https://img.shields.io/badge/Kali_Linux-557C94?style=flat-square&logo=kalilinux&logoColor=white"/>
-<img src="https://img.shields.io/badge/Ubuntu-E95420?style=flat-square&logo=ubuntu&logoColor=white"/>
-<img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white"/>
-<img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white"/>
-<img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white"/>
-<img src="https://img.shields.io/badge/Figma-F24E1E?style=flat-square&logo=figma&logoColor=white"/>
-</p>
+</td>
+</tr>
+
+<tr>
+<td valign="top">
+
+**Network Security**
+
+Network Analysis  
+Packet Analysis  
+Traffic Monitoring
+
+</td>
+<td valign="middle">
+
+[Network Security Monitoring Lab →](projects/README.md)
+
+</td>
+</tr>
+
+<tr>
+<td valign="top">
+
+**Application Security**
+
+Web Application Testing  
+Vulnerability Assessment  
+Authentication & Access Control
+
+</td>
+<td valign="middle">
+
+[AI Agent Security Lab →](projects/AI-agent-security-lab.md)
+
+</td>
+</tr>
+
+<tr>
+<td valign="top">
+
+**Security Analytics**
+
+Log Analysis  
+Detection Rules  
+Security Dashboards
+
+</td>
+<td valign="middle">
+
+[Malware Detection Dashboard →](projects/README.md)
 
 </td>
 </tr>
